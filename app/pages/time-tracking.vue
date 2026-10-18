@@ -26,8 +26,7 @@ function buildTimeEntryTable(data: TimeEntry[]) {
 
 type TimeEntryTableRow = ReturnType<typeof buildTimeEntryTable>[number]
 
-const page = ref(1)
-const perPage = ref(10)
+const { page, perPage } = useRoutePagination()
 
 const pagination = usePagination({
   page,
@@ -89,10 +88,6 @@ const columns = [
       )
   }
 ]
-
-const handlePerPageChange = () => {
-  page.value = 1
-}
 
 const entryForm = useTemplateRef('entryForm')
 
@@ -161,11 +156,7 @@ async function retryFetch() {
     </UAlert>
     <template v-else>
       <div class="flex items-center gap-3">
-        <UiPerPageSelect
-          v-model="perPage"
-          :disabled="pending || isSaving"
-          @change="handlePerPageChange"
-        />
+        <UiPerPageSelect v-model="perPage" :disabled="pending || isSaving" />
 
         <UTooltip text="New time entry">
           <UButton icon="i-lucide-plus" label="New entry" @click="createEntry" />

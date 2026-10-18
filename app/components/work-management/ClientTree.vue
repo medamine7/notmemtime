@@ -1,16 +1,11 @@
 <script setup lang="ts">
-const page = ref(1)
-const perPage = ref(10)
+const { page, perPage } = useRoutePagination()
 
 const pagination = usePagination({
   page,
   perPage
 })
 const { data: clients, pending, error, refresh } = useClients(pagination)
-
-const handlePerPageChange = () => {
-  page.value = 1
-}
 
 async function retryFetch() {
   await refresh()
@@ -40,7 +35,7 @@ async function retryFetch() {
     ></UAlert>
 
     <div v-else class="flex-1 flex flex-col gap-4">
-      <UiPerPageSelect v-model="perPage" :disabled="pending" @change="handlePerPageChange" />
+      <UiPerPageSelect v-model="perPage" :disabled="pending" />
 
       <div class="flex flex-col rounded-lg border border-default overflow-hidden">
         <p v-if="!clients?.length" class="px-4 py-3 text-sm text-muted">No clients yet</p>
