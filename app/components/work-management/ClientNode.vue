@@ -74,11 +74,11 @@ async function loadMore() {
         {{ statusHumanize(client.status) }}
       </UBadge>
     </div>
-    <div v-if="expanded">
+    <div v-show="expanded">
       <WorkManagementNodeSkeleton v-if="pending && allProjects.length === 0" class="pl-12" />
 
       <WorkManagementNodeError
-        v-else-if="error"
+        v-else-if="error && allProjects.length === 0"
         title="Couldn't load projects"
         message="Check your connection and try again."
         retryable
@@ -87,6 +87,8 @@ async function loadMore() {
       />
 
       <ul v-else class="flex flex-col bg-default justify-start">
+        <p v-if="allProjects.length === 0" class="pl-12 py-3 text-sm text-muted">No projects yet</p>
+
         <WorkManagementProjectNode
           v-for="(project, index) in allProjects"
           :key="project.id"
@@ -97,7 +99,6 @@ async function loadMore() {
           <UButton
             variant="link"
             trailing-icon="i-lucide-chevron-down"
-            loatr
             size="md"
             :loading="pending"
             :disabled="pending"
@@ -107,6 +108,15 @@ async function loadMore() {
             Show more projects
           </UButton>
         </div>
+
+        <WorkManagementNodeError
+          v-if="error && allProjects.length > 0"
+          title="Couldn't load more projects"
+          message="Check your connection and try again."
+          retryable
+          class="pl-12"
+          @retry="loadProjects"
+        />
       </ul>
     </div>
   </div>

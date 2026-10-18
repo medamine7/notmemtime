@@ -43,6 +43,8 @@ async function retryFetch() {
       <UiPerPageSelect v-model="perPage" :disabled="pending" @change="handlePerPageChange" />
 
       <div class="flex flex-col rounded-lg border border-default overflow-hidden">
+        <p v-if="!clients?.length" class="px-4 py-3 text-sm text-muted">No clients yet</p>
+
         <WorkManagementClientNode v-for="client in clients" :key="client.id" :client="client" />
       </div>
 

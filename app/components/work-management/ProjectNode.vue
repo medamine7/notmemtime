@@ -72,7 +72,7 @@ async function loadMore() {
       </div>
     </li>
 
-    <div v-if="expanded">
+    <div v-show="expanded">
       <WorkManagementNodeSkeleton v-if="pending && allTasks.length === 0" class="pl-24" />
 
       <WorkManagementNodeError
@@ -85,6 +85,8 @@ async function loadMore() {
       />
 
       <ul v-else class="flex flex-col overflow-hidden bg-inherit">
+        <p v-if="allTasks.length === 0" class="pl-24 py-3 text-sm text-muted">No tasks yet</p>
+
         <WorkManagementTaskNode v-for="task in allTasks" :key="task.id" :task="task" />
 
         <li v-if="tasks.length > 0" class="flex items-center border-t border-default pl-24">
