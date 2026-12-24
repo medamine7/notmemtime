@@ -1,4 +1,7 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+
+import { resolve } from 'node:path'
+
 export default defineNuxtConfig({
   modules: ['@nuxt/eslint', '@nuxt/ui'],
 
@@ -13,11 +16,21 @@ export default defineNuxtConfig({
   },
   runtimeConfig: {
     apiBaseUrl: '',
-    apiKey: ''
+    apiKey: '',
+
+    asanaClientId: '',
+    asanaClientSecret: ''
   },
 
   routeRules: {
     '/': { redirect: '/work-management' }
+  },
+
+  devServer: {
+    https: {
+      key: resolve('./cert/localhost-key.pem'),
+      cert: resolve('./cert/localhost.pem')
+    }
   },
 
   compatibilityDate: '2026-06-30',

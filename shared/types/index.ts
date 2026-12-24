@@ -59,3 +59,7 @@ export interface DeleteTimeEntryResponse {
 export interface ApiError {
   error: string
 }
+
+export interface SessionStatus {
+  connected: string[]
+}

@@ -90,10 +90,9 @@ async function loadMore() {
         <p v-if="allProjects.length === 0" class="pl-12 py-3 text-sm text-muted">No projects yet</p>
 
         <WorkManagementProjectNode
-          v-for="(project, index) in allProjects"
+          v-for="project in allProjects"
           :key="project.id"
           :project="project"
-          :is-last="index === projects.length - 1"
         />
         <div v-if="projects.length > 0" class="pl-12 border-t border-default flex items-center">
           <UButton

@@ -1,4 +1,3 @@
-import { api } from '~/services/api'
 import type { TimeEntryInput } from '#shared/types'
 
 export function useTimeEntryMutations(
@@ -6,6 +5,7 @@ export function useTimeEntryMutations(
     refresh?: () => Promise<unknown>
   } = {}
 ) {
+  const api = useApi()
   const isPending = ref(false)
   const error = shallowRef<unknown>(null)
 

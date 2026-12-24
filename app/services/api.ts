@@ -4,7 +4,8 @@ import type {
   Task,
   TimeEntry,
   TimeEntryInput,
-  PaginationParams
+  PaginationParams,
+  SessionStatus
 } from '#shared/types'
 
 type RequestOptions = {
@@ -12,76 +13,99 @@ type RequestOptions = {
   signal?: AbortSignal
 }
 
-export const api = {
-  clients: {
-    getAll: ({ params, signal }: RequestOptions = {}) =>
-      $fetch<Client[]>('/api/clients', {
-        query: params,
-        signal
-      }),
+export type ApiFetch = typeof $fetch
 
-    getById: (id: number, { signal }: RequestOptions = {}) =>
-      $fetch<Client>(`/api/clients/${id}`, {
-        signal
-      }),
+export function createApi(fetch: ApiFetch) {
+  return {
+    clients: {
+      getAll: ({ params, signal }: RequestOptions = {}) =>
+        fetch<Client[]>('/api/clients', {
+          query: params,
+          signal
+        }),
 
-    getProjects: (id: number, { signal, params }: RequestOptions = {}) =>
-      $fetch<Project[]>(`/api/clients/${id}/projects`, {
-        query: params,
-        signal
-      })
-  },
+      getById: (id: number, { signal }: RequestOptions = {}) =>
+        fetch<Client>(`/api/clients/${id}`, {
+          signal
+        }),
 
-  projects: {
-    getById: (id: number, { signal }: RequestOptions = {}) =>
-      $fetch<Project>(`/api/projects/${id}`, {
-        signal
-      }),
+      getProjects: (id: number, { signal, params }: RequestOptions = {}) =>
+        fetch<Project[]>(`/api/clients/${id}/projects`, {
+          query: params,
+          signal
+        })
+    },
 
-    getTasks: (id: number, { params, signal }: RequestOptions = {}) =>
-      $fetch<Task[]>(`/api/projects/${id}/tasks`, {
-        query: params,
-        signal
-      })
-  },
+    projects: {
+      getById: (id: number, { signal }: RequestOptions = {}) =>
+        fetch<Project>(`/api/projects/${id}`, {
+          signal
+        }),
 
-  tasks: {
-    getById: (id: number, { signal }: RequestOptions = {}) =>
-      $fetch<Task>(`/api/tasks/${id}`, {
-        signal
-      })
-  },
+      getTasks: (id: number, { params, signal }: RequestOptions = {}) =>
+        fetch<Task[]>(`/api/projects/${id}/tasks`, {
+          query: params,
+          signal
+        })
+    },
 
-  timeEntries: {
-    getAll: ({ params, signal }: RequestOptions = {}) =>
-      $fetch<TimeEntry[]>('/api/time-entries', {
-        query: params,
-        signal
-      }),
+    tasks: {
+      getById: (id: number, { signal }: RequestOptions = {}) =>
+        fetch<Task>(`/api/tasks/${id}`, {
+          signal
+        })
+    },
 
-    getById: (id: number, { signal }: RequestOptions = {}) =>
-      $fetch<TimeEntry>(`/api/time-entries/${id}`, {
-        signal
-      }),
+    timeEntries: {
+      getAll: ({ params, signal }: RequestOptions = {}) =>
+        fetch<TimeEntry[]>('/api/time-entries', {
+          query: params,
+          signal
+        }),
 
-    create: (body: TimeEntryInput, { signal }: RequestOptions = {}) =>
-      $fetch<TimeEntry>('/api/time-entries', {
-        method: 'POST',
-        body,
-        signal
-      }),
+      getById: (id: number, { signal }: RequestOptions = {}) =>
+        fetch<TimeEntry>(`/api/time-entries/${id}`, {
+          signal
+        }),
 
-    update: (id: number, body: TimeEntryInput, { signal }: RequestOptions = {}) =>
-      $fetch<TimeEntry>(`/api/time-entries/${id}`, {
-        method: 'PUT',
-        body,
-        signal
-      }),
+      create: (body: TimeEntryInput, { signal }: RequestOptions = {}) =>
+        fetch<TimeEntry>('/api/time-entries', {
+          method: 'POST',
+          body,
+          signal
+        }),
 
-    delete: (id: number, { signal }: RequestOptions = {}) =>
-      $fetch<{ message: string }>(`/api/time-entries/${id}`, {
-        method: 'DELETE',
-        signal
-      })
+      update: (id: number, body: TimeEntryInput, { signal }: RequestOptions = {}) =>
+        fetch<TimeEntry>(`/api/time-entries/${id}`, {
+          method: 'PUT',
+          body,
+          signal
+        }),
+
+      delete: (id: number, { signal }: RequestOptions = {}) =>
+        fetch<{ message: string }>(`/api/time-entries/${id}`, {
+          method: 'DELETE',
+          signal
+        })
+    },
+
+    session: {
+      get: ({ signal }: RequestOptions = {}) =>
+        fetch<SessionStatus>('/api/session', {
+          signal
+        })
+    },
+
+    asana: {
+      connect: () => navigateTo('/api/integrations/asana/connect', { external: true }),
+
+      disconnect: ({ signal }: RequestOptions = {}) =>
+        fetch<SessionStatus>('/api/integrations/asana/disconnect', {
+          method: 'POST',
+          signal
+        })
+    }
   }
 }
+
+export type Api = ReturnType<typeof createApi>

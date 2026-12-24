@@ -11,7 +11,8 @@ import {
 import { z } from 'zod'
 import type { FormSubmitEvent } from '@nuxt/ui'
 import type { Client } from '#shared/types'
-import { api } from '~/services/api'
+
+const api = useApi()
 
 interface Props {
   loading?: boolean
@@ -31,7 +32,7 @@ const dateTime = (message: string) =>
 
 const schema = z
   .object({
-    taskId: z.number().int().positive('Select a task'),
+    taskId: z.number({ error: 'Select a task' }).int().positive('Select a task'),
     comment: z.string().trim().min(1, 'Comment is required'),
     start: dateTime('Start time is required'),
     end: dateTime('End time is required')
